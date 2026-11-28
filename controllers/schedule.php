@@ -25,7 +25,7 @@ class ScheduleController extends PluginController
         PageLayout::addStylesheet(
             $this->plugin->getPluginURL() . '/assets/avail-schedule.css?v=' . $this->plugin->getPluginVersion()
         );
-        Navigation::activateItem('/course/members/availability');
+        Navigation::activateItem('/course/members/conflicts');
     }
 
     public function index_action()

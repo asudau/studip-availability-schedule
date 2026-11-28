@@ -1,7 +1,7 @@
 Testprotokoll Verfügbarkeitsplan (AvailSchedule) 1.0.0
 =====================================================
 
-Stand: 27.11.2026 · Branch `studip-6` · getestet von Claude Code (automatisiert und im Browser)
+Stand: 28.11.2026 · Branch `studip-6` · getestet von Claude Code (automatisiert und im Browser)
 sowie asudau (Browsertests als Autor und Tutor)
 
 Begriffe
@@ -55,6 +55,7 @@ Zusammenfassung
 | Browser als Lehrende | bestanden |
 | Browser als Autor | bestanden (manuell durch asudau) |
 | Browser als Tutor | bestanden (manuell durch asudau) |
+| Browser als Root, alte Links (Version 0.3) | bestanden |
 | PHPStan Level 0, PHP-Lint, Stylelint | keine Fehler |
 
 1 Unit-Tests
@@ -163,12 +164,16 @@ Termine hatte, kam doppelt vor. Jetzt zählt jede belegte Teilnehmende einmal, d
 | Autor (Studierende) | kein Eintrag „Verfügbarkeit“, kein Zugriff auf die Seite | bestanden (manuell durch asudau) |
 | Tutor (`test_tutor`) in AVS-100 | Eintrag sichtbar, Plan mit denselben Zahlen wie im Integrationstest, z. B. Di 8 Uhr 4 (67 %), Mi 12 Uhr 3 (50 %) ohne genannte Veranstaltungen | bestanden (manuell durch asudau) |
 | Nicht eingetragene Person (`test_tutor` in AVS-000) | Veranstaltung taucht nicht auf; direkt aufgerufene URLs der Plugin-Seite und der Teilnehmerseite liefern „Zugriff verweigert“ | bestanden (automatisiert und manuell durch asudau) |
+| Root, in AVS-000 nicht eingetragen | Plan wird angezeigt | bestanden (28.11.2026) |
+| Alter Link `plugins.php/availschedule/show?cid=…&really=yes&semester_id=<SoSe 2026>` (Version 0.3) | Weiterleitung auf `…/availschedule/schedule`, Plan für SoSe 2026; `really` wird ignoriert | bestanden (28.11.2026) |
+| Alter Link ohne `semester_id` | Weiterleitung, Plan für das vorausgewählte Semester (WiSe, Mo 10 Uhr = 9) | bestanden (28.11.2026) |
+| Navigationsschlüssel wie in Version 0.3 (`/course/members/conflicts`) | „Verfügbarkeit“ ist in der Sidebar als aktiv markiert | bestanden (28.11.2026) |
 
 5 Nicht getestet und bekannte Grenzen
 -------------------------------------
 
-* **Admin und Root** sind nicht getestet. Sie haben in Stud.IP Tutor-Rechte in allen Veranstaltungen
-  und sollten den Plan sehen.
+* **Admin** (Einrichtungsadmin) ist nicht getestet. Admins haben in Stud.IP Tutor-Rechte in den
+  Veranstaltungen ihrer Einrichtungen und sollten den Plan dort sehen. Root ist getestet.
 * **Studiengruppen** sind nicht getestet. Laut Code wird dort weder der Eintrag angezeigt noch die
   Seite ausgeliefert.
 * **Status `user` in einer anderen Veranstaltung** ist nicht eigens getestet. Laut Code ist eine

@@ -41,7 +41,7 @@ class AvailSchedule extends StudIPPlugin implements SystemPlugin
         }
 
         Navigation::getItem('/course/members')->addSubNavigation(
-            'availability',
+            'conflicts', // key kept from versions <= 0.3 (navigation path /course/members/conflicts)
             new Navigation(_('Verfügbarkeit'), PluginEngine::getURL($this, [], 'schedule'))
         );
     }
